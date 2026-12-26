@@ -1,0 +1,1 @@
+{ "name": "compound-interest-calc", "version": "1.0.0", "private": true, "description": "Compound interest calculator with monthly deposits, inflation, chart and goal finder", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }
