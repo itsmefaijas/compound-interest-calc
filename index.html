@@ -29,13 +29,21 @@
     <label class="field">Inflation (%)<input id="inflation" type="number" min="0" max="50" step="any" value="2"></label>
     <label class="field">Currency<input id="cur" value="OMR" maxlength="4" style="width:5rem"></label>
   </div>
+  <div class="row">
+    <label class="field">Fees (% a year)<input id="fee" type="number" min="0" max="10" step="any" value="0"></label>
+    <label class="field">Tax on gains (%)<input id="tax" type="number" min="0" max="60" step="any" value="0"></label>
+  </div>
+  <details><summary>One-off extra deposits (bonus, gratuity)</summary><ul id="extras" class="extras"></ul><form id="exf" class="row"><label class="field">In year<input id="exYear" type="number" min="1" max="60" value="3"></label><label class="field">Amount<input id="exAmt" type="number" min="0" step="any" placeholder="2000"></label><button type="submit">Add</button></form></details>
   <div class="big" id="big"></div>
   <p id="dbl" class="note"></p>
   <svg id="chart" viewBox="0 0 640 260" role="img" aria-label="Growth chart"></svg>
   <p class="key note"><span style="background:#1E9FE6"></span>money you put in<span style="background:#27ae60"></span>interest earned<span style="background:#e67e22;height:.25rem"></span>value after inflation</p>
 </section>
-<section class="card"><h2>Reach a goal</h2><div class="row"><label class="field">Goal amount<input id="goal" type="number" min="0" step="any" value="50000"></label></div><p id="goalOut" aria-live="polite"></p></section>
-<section class="card"><h2>Year by year</h2><div class="tbl"><table class="y"><thead><tr><th>Year</th><th>Put in</th><th>Interest</th><th>Balance</th><th>After inflation</th></tr></thead><tbody id="rows"></tbody></table></div><button type="button" id="csv">Download CSV</button></section>
+<section class="card"><h2>Reach a goal</h2><div class="row"><label class="field">Goal amount<input id="goal" type="number" min="0" step="any" value="50000"></label></div><p id="goalOut" aria-live="polite"></p><p id="goalTime"></p></section>
+<section class="card"><h2>Compare with another plan</h2><div class="row"><label class="field">Return (%)<input id="bRate" type="number" step="any" value="8"></label><label class="field">Monthly saving<input id="bMonthly" type="number" min="0" step="any" value="150"></label><label class="field">Years<input id="bYears" type="number" min="1" max="60" value="10"></label></div><div class="cmp" id="cmp"></div><p class="note small">The second plan is drawn as a dashed line on the chart.</p></section>
+<section class="card"><h2>The cost of waiting</h2><div class="row"><label class="field">If I start later by<select id="delay"><option value="1">1 year</option><option value="3">3 years</option><option value="5" selected>5 years</option><option value="10">10 years</option></select></label></div><p id="waitOut"></p></section>
+<section class="card"><h2>Living off the money</h2><div class="row"><label class="field">Take out each month<input id="wd" type="number" min="0" step="any" value="300"></label><label class="field">Return while taking out (%)<input id="wdRate" type="number" step="any" value="4"></label><label class="field"><span><input id="wdInf" type="checkbox" checked> Raise it with inflation</span></label><label class="field">Or spread over (years)<input id="wdYears" type="number" min="1" max="60" value="20"></label></div><p id="wdOut"></p></section>
+<section class="card"><h2>Year by year</h2><div class="tbl"><table class="y"><thead><tr><th>Year</th><th>Put in</th><th>Interest</th><th>Balance</th><th>After inflation</th></tr></thead><tbody id="rows"></tbody></table></div><div class="row"><button type="button" id="csv">Download CSV</button><button type="button" id="share">Copy link to this plan</button><button type="button" id="prt">Print</button></div><p id="smsg" class="note"></p></section>
 <p class="note card">This is an estimate. Real returns go up and down, and fees and taxes are not included.</p>
 </main>
 <footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/compound-interest-calc">Source on GitHub</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>
