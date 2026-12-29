@@ -1,12 +1,12 @@
 (function () {
   'use strict';
   var C = window.Compound, $ = function (id) { return document.getElementById(id); }, IDS = ['principal', 'monthly', 'rate', 'years', 'compound', 'timing', 'step', 'inflation', 'cur', 'goal', 'fee', 'tax', 'bRate', 'bMonthly', 'bYears', 'delay', 'wd', 'wdRate', 'wdYears'], extras = [], lastB = null, last = null, NS = 'http://www.w3.org/2000/svg';
-  try { var s = JSON.parse(localStorage.getItem('compound-calc')); if (s) { IDS.forEach(function (k) { if (s[k] != null) $(k).value = s[k]; }); if (Array.isArray(s.extras)) extras = s.extras; } } catch (e) {}
+  try { var s = JSON.parse(localStorage.getItem('compound-calc')); if (s) { IDS.forEach(function (k) { if (s[k] != null) $(k).value = k === 'cur' && /^omr$/i.test(s[k]) ? 'RO' : s[k]; }); if (Array.isArray(s.extras)) extras = s.extras; } } catch (e) {}
   var fromLink = C.decode(location.hash); Object.keys(fromLink).forEach(function (k) { $(k).value = fromLink[k]; });
   function opts() { return { principal: Math.max(0, +$('principal').value || 0), monthly: Math.max(0, +$('monthly').value || 0), rate: +$('rate').value || 0, years: Math.min(60, Math.max(1, Math.round(+$('years').value || 1))), compound: +$('compound').value, timing: $('timing').value, step: +$('step').value || 0, inflation: +$('inflation').value || 0, fee: Math.max(0, +$('fee').value || 0), tax: Math.max(0, +$('tax').value || 0), extras: extras }; }
   function ym(m) { var y = Math.floor(m / 12), mm = m % 12; return (y ? y + (y === 1 ? ' year' : ' years') : '') + (y && mm ? ' and ' : '') + (mm ? mm + (mm === 1 ? ' month' : ' months') : '') || '0 months'; }
   function renderExtras() { var ul = $('extras'); ul.textContent = ''; extras.forEach(function (x, i) { var li = document.createElement('li'), b = document.createElement('button'); li.textContent = 'Year ' + x.year + ': ' + F(x.amount) + ' '; b.type = 'button'; b.textContent = '✕'; b.setAttribute('aria-label', 'Remove extra deposit'); b.onclick = function () { extras.splice(i, 1); renderExtras(); calc(); }; li.appendChild(b); ul.appendChild(li); }); }
-  function F(v) { return Math.round(v).toLocaleString('en-US') + ' ' + ($('cur').value.trim().toUpperCase() || ''); }
+  function F(v) { var c = $('cur').value.trim().toUpperCase(); return Math.round(v).toLocaleString('en-US') + ' ' + (c === 'OMR' ? 'RO' : c); }
   function svg(tag, a) { var e = document.createElementNS(NS, tag); Object.keys(a).forEach(function (k) { e.setAttribute(k, a[k]); }); return e; }
   function chart(rows) {
     var c = $('chart'); while (c.firstChild) c.removeChild(c.firstChild); if (!rows.length) return;
